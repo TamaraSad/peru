@@ -81,14 +81,13 @@ header a:focus-visible{outline-color:#fff}
 </style>
 <header>
   <div class="hd">
-    <a class="logo" href="/"><svg class="flag" viewBox="0 0 3 2" width="30" height="20" role="img" aria-label="Bandera del Perú"><rect width="3" height="2" fill="#fff"/><rect width="1" height="2" fill="#d91023"/><rect x="2" width="1" height="2" fill="#d91023"/></svg>Cancha<span>Clara</span></a>
+    <a class="logo" href="./"><svg class="flag" viewBox="0 0 3 2" width="30" height="20" role="img" aria-label="Bandera del Perú"><rect width="3" height="2" fill="#fff"/><rect width="1" height="2" fill="#d91023"/><rect x="2" width="1" height="2" fill="#d91023"/></svg>Cancha<span>Clara</span></a>
     <nav aria-label="Principal"><ul>
-      <li><a href="/bono/">Bono</a></li>
-      <li><a href="/registro/">Registro</a></li>
-      <li><a href="/app/">App</a></li>
-      <li><a href="/pagos/">Pagos</a></li>
-      <li><a href="/apuestas/">Apuestas</a></li>
-      <li><a href="/casino/">Casino</a></li>
+      <li><a href="./">App</a></li>
+      <li><a href="./bono/">Bono</a></li>
+      <li><a href="./registro/">Registro</a></li>
+      <li><a href="./#pagos">Pagos</a></li>
+      <li><a href="./#faq">Preguntas</a></li>
     </ul></nav>
   </div>
 </header>
@@ -329,6 +328,7 @@ header a:focus-visible{outline-color:#fff}
       <li><h3>Haz tu primer depósito</h3>Desde S/ 8 con Yape o Plin, sin salir de la app. Si elegiste el bono, se acredita al confirmarse el pago.</li>
     </ol>
     <p class="note">Solo para mayores de 18 años residentes en Perú. Una cuenta por persona: abrir una segunda puede bloquear ambas.</p>
+    <p><a href="registro/">Registro y verificación paso a paso</a></p>
   </div>
 </section>
 
@@ -377,6 +377,7 @@ header a:focus-visible{outline-color:#fff}
       <tr><td>Plazo</td><td>30 días</td></tr>
     </table>
     <p class="note">Solo nuevos usuarios mayores de 18 años, residentes en Perú y con cuenta verificada. Un bono por persona. Revisa las condiciones vigentes en la app antes de depositar.</p>
+    <p><a href="bono/">Guía completa del bono y del código download1x</a></p>
   </div>
 </section>
 
@@ -481,7 +482,7 @@ const host=location.hostname;
 if(!host.endsWith('github.io')&&!host.endsWith('peru1x.com')){
   const bar=document.getElementById('edbar'),tg=document.getElementById('edToggle'),msg=document.getElementById('edMsg');
   const zones=()=>document.querySelectorAll('main, .hero > div:first-child, header nav, footer');
-  const KEY='cc-draft-v1';let on=false;
+  const KEY='cc-draft-'+location.pathname;let on=false;
   bar.hidden=false;
   try{const d=localStorage.getItem(KEY);if(d){const o=JSON.parse(d);zones().forEach((z,i)=>{if(o[i]!=null)z.innerHTML=o[i]});msg.textContent='Borrador recuperado'}}catch(e){}
   const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...zones()].map(z=>z.innerHTML)));msg.textContent='Guardado en este navegador'}catch(e){}};
