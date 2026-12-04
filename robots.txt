@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://peru1x.com/sitemap.xml
+Sitemap: https://tamarasad.github.io/peru/sitemap.xml
